@@ -1,0 +1,10 @@
+
+Prerequisites: Make sure that WSL integration is enabled behind Docker Desktop > Settings > Resources > WSL Integration and that Visual Studio Code has WSL extension installed and enabled.
+
+Open Ubuntu 20.04 terminal and clone the repository from Github to the desired location using <code>git clone https://github.com/tenfantti/26P11.git</code>. Navigate to the cloned repository using <code>cd 26P11</code> command and then run <code>code .</code> command in terminal. This opens a new instance in Visual Studio Code. Alternatively, you can open Visual Studio and from Welcome page, click F1 and select "WSL: Connect to WSL" and open the desired files from there. 
+
+Click "Terminal > New Terminal" and make sure that both Docker and Git works by running <code></code> <code>docker --version</code> and <code>git --version</code> commands. Run <code>docker login</code> if you haven't done that yet in the terminal (only needed for the first time). It would be a good idea to rename .env.example file to .env file and fill out the missing IP addressed with actual IP addressed, but just to test the container that can be ignored (you will just get a bunch of warnings and it probably won't work right, but...). To build Docker container up and running, run <code>docker compose -f docker/compose.yml up -d --build</code> command and make sure the instance is up and running by executing <code>docker ps -a</code> command that shows all instances.
+
+To open container in bash terminal, <code>use docker exec -it docker-ros-1 bash</code> to get inside the container. You should find yourself from a new root and in the current directory there should be catkin_ws folder. Execute commands <code>cd /catkin_ws &&
+catkin_make &&
+source /catkin_ws/devel/setup.bash</code> to initialize catkin_make. If you change the original files, then you need to always run catkin_make again. You can test that rviz tool works by running <code>rviz</code> command in the terminal.
