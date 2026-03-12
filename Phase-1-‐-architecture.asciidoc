@@ -1,0 +1,50 @@
+                 WORLD / ENVIRONMENT
+                         │
+                         │ sensors
+                         ▼
+                  ┌──────────────┐
+                  │    Robot     │
+                  │  (Stretch)   │
+                  └──────────────┘
+                         │
+         ┌───────────────┼────────────────┐
+         │               │                │
+         ▼               ▼                ▼
+      /scan           /odom           /cmd_vel
+   (LiDAR data)   (robot motion)   (velocity commands)
+         │               │                ▲
+         │               │                │
+         │               │          move_base publishes
+         │               │
+         ▼               │
+   ┌─────────────────────────────┐
+   │ Navigation Stack            │
+   │                             │
+   │  - move_base                │
+   │  - costmaps                 │
+   │  - planners                 │
+   │  - AMCL localization        │
+   │                             │
+   └──────────────┬──────────────┘
+                  │
+                  │ goal
+                  ▼
+        ┌──────────────────────┐
+        │ Navigation Interface │
+        │                      │
+        │  scripts:            │
+        │  go_to_pose.py       │
+        │  listen_target_point │
+        │                      │
+        └───────────┬──────────┘
+                    │
+                    │ target point
+                    ▼
+           ┌─────────────────────┐
+           │    Scene Graph      │
+           │       (WP1)         │
+           │                     │
+           │ object detection    │
+           │ environment graph   │
+           │                     │
+           └─────────────────────┘
